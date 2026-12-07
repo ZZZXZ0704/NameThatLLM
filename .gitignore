@@ -1,0 +1,19 @@
+# Kaggle competition data is local-only and must not be redistributed.
+/train.csv
+/test.csv
+/sample_submission.parquet
+
+# Course materials are project references, not repository assets.
+/*.pptx
+/*.pdf
+
+# Python and notebook scratch files.
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+**/kaggle.json

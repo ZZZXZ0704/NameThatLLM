@@ -1,0 +1,18 @@
+# Per-project runtime; recreate it with uv sync.
+.venv/
+.uv-cache/
+cache/
+__pycache__/
+*.py[cod]
+*.log
+
+# Downloaded or generated model/data assets are attached separately on Kaggle.
+models/
+external/
+kaggle_assets/
+outputs/
+*.safetensors
+*.pt
+*.pth
+*.npy
+*.parquet
