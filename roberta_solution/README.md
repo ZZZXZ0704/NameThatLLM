@@ -53,6 +53,25 @@ The slower full-layer comparison can be rerun with `--variant fullft`; it reache
 
 These scripts write metrics and row-level predictions under `outputs/`. The training run that produced the blend used the 90-prompt fit fold, 30-prompt validation fold, and auxiliary pool. On this machine, running the final submission pipeline with the full 2,699 official rows, 16,200 pool rows, and three RoBERTa epochs took about **6.2 minutes** (including feature building and inference on the downloaded three-row test preview).
 
+## Evaluate classifiers without one-to-one assignment
+
+`evaluate_rowwise.py` holds out 30 complete prompts at a time in five folds. Each prediction independently chooses the highest scoring label. The SVC comparison tests prompt-centered TF-IDF, uncentered TF-IDF, and uncentered TF-IDF with punctuation, sentence length and other passage statistics. The RoBERTa comparison uses the same 256-token base model and compares official training rows only, weighted mixed training, and a shared public-pool training stage followed by official-only fine-tuning at half the learning rate. Each stage trains for three fixed epochs. The evaluation folds do not select checkpoints.
+
+```powershell
+$env:UV_CACHE_DIR = "$PWD/.uv-cache"
+uv run --offline --no-sync python evaluate_rowwise.py svc
+uv run --offline --no-sync python evaluate_rowwise.py roberta
+uv run --offline --no-sync python evaluate_rowwise.py report
+```
+
+The report includes balanced accuracy by fold and recall by label in `outputs/rowwise_cv_v1/metrics.json`. The `stress_` rows use a subset with unequal retention rates across labels, and centered predictions are recomputed on the retained texts. Interpret the scores as a sensitivity check for incomplete prompt groups. The benchmark reuses completed fold predictions from the output directory. Use a new output directory when changing the experiment settings.
+
+## Package the staged row-wise trial for Kaggle CLI
+
+Run `uv run --offline --no-sync python build_rowwise_release.py` from this directory to generate the Notebook and `kernel-metadata.json` under `outputs/kaggle_rowwise_release/`. The builder embeds the validation training functions. The metadata specifies a private GPU Notebook with Internet disabled, the official competition input, the public pool, and the Notebook containing the official RoBERTa assets. The code checks the SHA-256 hashes of the mounted pool and model weights before training.
+
+The CLI invocation used for this trial is `uvx --from kaggle==2.2.5 --with six==1.17.0 kaggle`. Authenticate with `auth login` using the account that owns the Notebook. Use `kernels push -p outputs/kaggle_rowwise_release --accelerator NvidiaTeslaT4` to upload and run it. Record the returned version number and check the saved version with `kernels status`, `kernels files`, and `kernels pull -m`. A scoring attempt uses `competitions submit name-that-llm -k <owner/slug> -v <version> -f submission.parquet -m <message>`. This last command uses one competition submission.
+
 The larger 75.8k-row public pool mentioned in community material could not be fetched from this machine because the sandbox blocks the KaggleHub/PyPI network request. The local validation result uses only the included 38.6k-row pool, sampled to 16.2k rows for training.
 
 ## Kaggle submission notebook

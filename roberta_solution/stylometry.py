@@ -110,7 +110,7 @@ class StylometryStack:
     classifier_kind: str = "logistic"
 
     def fit(self, texts, labels, train_groups, auxiliary_frame=None, auxiliary_weight=0.0,
-            fit_classifier=True):
+            fit_classifier=True, center_training=True):
         """Fit feature vocabularies and classifier, optionally including public rows."""
         official_count = len(texts)
         combined_texts = list(texts)
@@ -150,7 +150,8 @@ class StylometryStack:
             self.vectorizers[name] = (vectorizer, None)
             feature_blocks.append(normalize(vectorizer.fit_transform(transformed)))
         features = sparse.hstack(feature_blocks, format="csr")
-        features = center_features(features, combined_groups)
+        if center_training:
+            features = center_features(features, combined_groups)
         self._training_features = features
         self._training_labels = np.asarray(combined_labels)
         self._official_count = official_count
