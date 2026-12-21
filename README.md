@@ -2,22 +2,25 @@
 
 本仓库用于 Kaggle **Name That LLM** 代码赛：根据一段回答识别生成它的 18 个模型之一。
 
-**当前实验结果：**按 `prompt_id` 切分的验证集 balanced accuracy 为 **60.93%**；另一组 30 个 prompt 的检查集为 **56.67%**。融合权重是在验证集上挑选的，因此 60.93% 是调参后的验证分数；目前还不能认为跨 prompt 的表现稳定超过 60%。Balanced accuracy 是 18 个类别召回率的平均值。
+**Kaggle 公榜**　截至 2026 年 12 月 18 日，团队提交的 [36 号完整版](kaggle_solution/v36/36-flash.ipynb) 得到 **70.6%**，[35 号 v4](kaggle_solution/v35/35-v4.ipynb) 得到 **70.2%**。从 [版本沿革与实验对照](kaggle_solution/README.md) 查阅每次改动的动机，或直接阅读 [36 号模型详解](kaggle_solution/v36/README.md) 和 [Kaggle 复现指南](kaggle_solution/REPRODUCE.md)。
+
+**原 RoBERTa 方案的本地验证**　按 `prompt_id` 切分的验证集 balanced accuracy 为 **60.93%**，另一组 30 个 prompt 的检查集为 **56.67%**。融合权重在验证集上选择，因此 60.93% 是调参后的验证分数。公榜和本地结果使用不同数据。Balanced accuracy 是 18 个类别召回率的平均值。
 
 ## 项目结构
 
 | 路径 | 用途 |
 | --- | --- |
+| [`kaggle_solution/`](kaggle_solution/README.md) | 按版本整理的 Kaggle 代码、35 与 36 号对照、训练与推理说明 |
 | `roberta_solution/stylometry.py` | 稀疏文本特征、prompt 分组、特征中心化和分类器 |
 | `roberta_solution/train.py` | 固定分组切分、评分函数和早期 RoBERTa 实验 |
 | `roberta_solution/train_external_roberta.py` | 使用公开辅助语料的 RoBERTa 实验 |
-| `roberta_solution/submission_ensemble.py` | 当前最终方案的源码：LinearSVC + RoBERTa 融合 |
+| `roberta_solution/submission_ensemble.py` | LinearSVC 与 RoBERTa 融合方案的源码 |
 | `roberta_solution/build_ensemble_notebook.py` | 从 Python 源码生成离线 Kaggle Notebook |
 | `roberta_solution/name_that_llm_ensemble_submission.ipynb` | Kaggle Notebook 提交文件 |
 | `roberta_solution/README.md` | 实验结果、参数和本地运行说明 |
 | `CONTRIBUTING.md` | 协作、数据和验证流程 |
 
-验证采用按 `prompt_id` 的 90/30/30 切分，避免同一问题的回答同时进入训练集和验证集。主要融合配置见 [`roberta_solution/README.md`](roberta_solution/README.md)。
+以下环境与运行步骤适用于 [RoBERTa 融合方案](roberta_solution/README.md)，采用按 `prompt_id` 的 90/30/30 切分。35、36 号使用按题五折，划分和提交记录见 [评估口径](kaggle_solution/records/README.md)。
 
 ## 本地环境
 

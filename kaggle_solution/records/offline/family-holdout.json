@@ -1,0 +1,23 @@
+{
+ "candidate": [
+  "small_base",
+  "small_all",
+  "large_base",
+  "large_all"
+ ],
+ "n": 539,
+ "questions": 30,
+ "baseline": 0.49680715197956576,
+ "score": 0.5378033205619412,
+ "delta": 0.04099616858237548,
+ "correct": [
+  268,
+  290
+ ],
+ "fixed": 43,
+ "lost": 21,
+ "interval": [
+  0.018710089399744573,
+  0.06296296296296296
+ ]
+}

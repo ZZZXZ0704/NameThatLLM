@@ -1,0 +1,58 @@
+{
+  "source": "https://www.kaggle.com/code/zhenghual/name-that-llm-cross-prompt-prototype-fold-1/log?scriptVersionId=379244859",
+  "source_note": "Scores are from EXPERIMENT_COMPLETE. Interval bounds are the seven-decimal DIFFERENCE values in the version log.",
+  "notebook": "prototype/contrastive.ipynb",
+  "model": "RoBERTa-base with contrastive training and nearest author prototypes",
+  "fold": 1,
+  "train_prompts": 90,
+  "validation_prompts": 30,
+  "sealed_prompts": 30,
+  "n_classes": 18,
+  "metric": "balanced_accuracy",
+  "scores": {
+    "official_starter": 0.3111111111111111,
+    "same_prompt": 0.187037037037037,
+    "random_prompt": 0.22407407407407406
+  },
+  "comparisons": [
+    {
+      "method": "same_prompt",
+      "reference": "official_starter",
+      "difference": -0.12407407407407411,
+      "paired_prompt_bootstrap_95": [
+        -0.1666667,
+        -0.0796296
+      ]
+    },
+    {
+      "method": "random_prompt",
+      "reference": "official_starter",
+      "difference": -0.08703703703703705,
+      "paired_prompt_bootstrap_95": [
+        -0.1259259,
+        -0.0518519
+      ]
+    },
+    {
+      "method": "same_prompt",
+      "reference": "random_prompt",
+      "difference": -0.03703703703703706,
+      "paired_prompt_bootstrap_95": [
+        -0.0759259,
+        -0.0037037
+      ]
+    }
+  ],
+  "paired_prompt_bootstrap_replicates": 2000,
+  "split_seed": 42,
+  "model_seed": 1729,
+  "accelerator_setting": "GPU T4 x2",
+  "training_device": "cuda:0",
+  "epochs_per_arm": 3,
+  "steps_per_epoch": [
+    69,
+    69,
+    69
+  ],
+  "experiment_timed_seconds": 79.8
+}

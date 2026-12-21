@@ -1,0 +1,243 @@
+{
+  "zhenghual/ntl-frozen-family-public-checkpoints/v1": {
+    "id": "zhenghual/ntl-frozen-family-public-checkpoints",
+    "title": "NTL Frozen Family Public Checkpoints",
+    "version": 1,
+    "enable_gpu": false,
+    "enable_internet": true,
+    "machine_shape": "None",
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "competition_sources": [],
+    "dataset_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "code": "00_checkpoints/prepare.ipynb"
+  },
+  "zhenghual/starter-notebook-for-name-that-llm-competition/v1": {
+    "id": "zhenghual/starter-notebook-for-name-that-llm-competition",
+    "title": "Starter Notebook for Name That LLM Competition",
+    "version": 1,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": "None",
+    "docker_image": "gcr.io/kaggle-images/python@sha256:81b1e7c4b4f0f2a7e0a33943c95754b1b7af6b30d65221633a284b6b601cd84a",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "code": "starter/starter.ipynb"
+  },
+  "zhenghual/name-that-llm-cross-prompt-prototype-fold-1/v1": {
+    "id": "zhenghual/name-that-llm-cross-prompt-prototype-fold-1",
+    "title": "Name That LLM - Cross-Prompt Prototype Fold 1",
+    "version": 1,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": "None",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "abhishek/roberta-base"
+    ],
+    "kernel_sources": [],
+    "model_sources": [],
+    "code": "prototype/contrastive.ipynb"
+  },
+  "zhenghual/name-that-llm-qwen17-gemini-full/v1": {
+    "id": "zhenghual/name-that-llm-qwen17-gemini-full",
+    "title": "Name That LLM Qwen17 Gemini Full",
+    "version": 1,
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": "None",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "abh001/ntl-frozen-lm-features-train",
+      "seyitkaangunes/ntl-extra-api-passages",
+      "c0nn1e/ntl-gemini-37-38-flash-matched-pairs",
+      "prvsiyan/ntl-public-in-style-pool-v1",
+      "prvsiyan/prvsiyans-extended-name-that-llm-dataset"
+    ],
+    "kernel_sources": [],
+    "model_sources": [
+      "qwen-lm/qwen-3/Transformers/1.7b-base/1"
+    ],
+    "code": "qwen17/qwen17.ipynb"
+  },
+  "zhenghual/name-that-llm-frozen-family/v2": {
+    "id": "zhenghual/name-that-llm-frozen-family",
+    "title": "Name That LLM Frozen Family",
+    "version": 2,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "prvsiyan/ntl-public-in-style-pool-v1"
+    ],
+    "kernel_sources": [
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [],
+    "code": "frozen_family/frozen-v2.ipynb"
+  },
+  "zhenghual/name-that-llm-family-ensemble/v1": {
+    "id": "zhenghual/name-that-llm-family-ensemble",
+    "title": "Name That LLM Family Ensemble",
+    "version": 1,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "prvsiyan/ntl-public-in-style-pool-v1"
+    ],
+    "kernel_sources": [
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [],
+    "code": "family_ensemble/family-ensemble.ipynb"
+  },
+  "zhenghual/name-that-llm-neural-language-fusion/v1": {
+    "id": "zhenghual/name-that-llm-neural-language-fusion",
+    "title": "Name That LLM Neural Language Fusion",
+    "version": 1,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "crtproduction/name-that-llm-open-pool",
+      "prvsiyan/ntl-public-in-style-pool-v1"
+    ],
+    "kernel_sources": [
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [],
+    "code": "v16/16-fusion.ipynb"
+  },
+  "zhenghual/name-that-llm-18-expanded-neural/v1": {
+    "id": "zhenghual/name-that-llm-18-expanded-neural",
+    "title": "Name That LLM 18 Expanded Neural",
+    "version": 1,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "crtproduction/name-that-llm-open-pool",
+      "prvsiyan/ntl-public-in-style-pool-v1"
+    ],
+    "kernel_sources": [
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [],
+    "code": "v18/18-expanded.ipynb"
+  },
+  "zhenghual/name-that-llm-21-neural-language-ridge/v1": {
+    "id": "zhenghual/name-that-llm-21-neural-language-ridge",
+    "title": "Name That LLM 21 Neural Language Ridge",
+    "version": 1,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "crtproduction/name-that-llm-open-pool",
+      "prvsiyan/ntl-public-in-style-pool-v1"
+    ],
+    "kernel_sources": [
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [],
+    "code": "v21/21-ridge.ipynb"
+  },
+  "zhenghual/name-that-llm-35-calibrated-ensemble/v4": {
+    "id": "zhenghual/name-that-llm-35-calibrated-ensemble",
+    "title": "Name That LLM 35 Calibrated Ensemble",
+    "version": 4,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "justiniswara/bitsandbytes-wheel",
+      "tongyuexiao/ntl-gemini-flash-37-38-collection",
+      "crtproduction/name-that-llm-open-pool",
+      "siddhantrajhans/name-that-llm-pipeline-code",
+      "siddhantrajhans/name-that-llm-pipeline-weights",
+      "amanatar/ntl-pb115-depth512-and-multifamily-oof-bank",
+      "prvsiyan/ntl-public-in-style-pool-v1",
+      "jinghengwu/ntl-flash-iq3xxs-segs",
+      "jinghengwu/ntl-glm53-iq3xxs-segs-a",
+      "jinghengwu/ntl-glm53-iq3xxs-segs-b",
+      "takasuh168/qwen38-27b-nf4-name-that-llm"
+    ],
+    "kernel_sources": [
+      "estopadilla/ntl-glm-prefix-ab",
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [
+      "qwen-lm/qwen-3/Transformers/14b-base/1"
+    ],
+    "code": "v35/35-v4.ipynb"
+  },
+  "zhenghual/name-that-llm-36-flash-ensemble/v1": {
+    "id": "zhenghual/name-that-llm-36-flash-ensemble",
+    "title": "Name That LLM 36 Flash Ensemble",
+    "version": 1,
+    "enable_gpu": true,
+    "enable_internet": false,
+    "machine_shape": "NvidiaTeslaT4",
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+    "competition_sources": [
+      "name-that-llm"
+    ],
+    "dataset_sources": [
+      "justiniswara/bitsandbytes-wheel",
+      "tongyuexiao/ntl-gemini-flash-37-38-collection",
+      "crtproduction/name-that-llm-open-pool",
+      "siddhantrajhans/name-that-llm-pipeline-code",
+      "siddhantrajhans/name-that-llm-pipeline-weights",
+      "amanatar/ntl-pb115-depth512-and-multifamily-oof-bank",
+      "prvsiyan/ntl-public-in-style-pool-v1",
+      "jinghengwu/ntl-flash-iq3xxs-segs",
+      "jinghengwu/ntl-glm53-iq3xxs-segs-a",
+      "jinghengwu/ntl-glm53-iq3xxs-segs-b",
+      "takasuh168/qwen38-27b-nf4-name-that-llm"
+    ],
+    "kernel_sources": [
+      "estopadilla/ntl-glm-prefix-ab",
+      "zhenghual/ntl-frozen-family-public-checkpoints"
+    ],
+    "model_sources": [
+      "qwen-lm/qwen-3/Transformers/14b-base/1"
+    ],
+    "code": "v36/36-flash.ipynb"
+  }
+}

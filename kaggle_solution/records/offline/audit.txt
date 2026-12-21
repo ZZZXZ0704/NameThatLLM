@@ -1,0 +1,49 @@
+Verified 2699 IDs, 150 prompts, 12 random partitions, a topic split and 4 prediction paths.
+first9
+v32: mean 75.3966% ensemble 75.6890% total 2043
+v34: mean 75.4254% ensemble 75.8001% total 2046
+v35: mean 75.5535% ensemble 75.8752% total 2048
+v36: mean 75.5535% ensemble 75.8011% total 2046
+fresh3
+v32: mean 75.3922% ensemble 75.7258% total 2044
+v34: mean 75.4046% ensemble 75.7999% total 2046
+v35: mean 75.5903% ensemble 75.9483% total 2050
+v36: mean 75.6026% ensemble 76.0224% total 2052
+v35 vs v34, 3 splits, +0.186 pp [-0.148, +0.519]
+fixed/lost 21.67 16.67
+v36 vs v35, 3 splits, +0.012 pp [-0.136, +0.173]
+fixed/lost 4.33 4.0
+v36 vs v34, 3 splits, +0.198 pp [-0.160, +0.568]
+fixed/lost 25.67 20.33
+new6
+v32: mean 75.3492% ensemble 75.7258% total 2044
+v34: mean 75.3800% ensemble 75.8740% total 2048
+v35: mean 75.5223% ensemble 75.9118% total 2049
+v36: mean 75.5347% ensemble 75.9488% total 2050
+all12
+v32: mean 75.3955% ensemble 75.5777% total 2040
+v34: mean 75.4202% ensemble 75.6888% total 2043
+v35: mean 75.5627% ensemble 75.7266% total 2044
+v36: mean 75.5658% ensemble 75.8006% total 2046
+v35 vs v34, 12 splits, +0.142 pp [-0.126, +0.420]
+fixed/lost 19.92 16.08
+v36 vs v35, 12 splits, +0.003 pp [-0.108, +0.127]
+fixed/lost 3.58 3.5
+v36 vs v34, 12 splits, +0.146 pp [-0.148, +0.451]
+fixed/lost 23.42 19.5
+Ensemble differences
+v35 vs v34, 1 splits, +0.038 pp [-0.370, +0.481]
+v36 vs v35, 1 splits, +0.074 pp [-0.148, +0.333]
+v36 vs v34, 1 splits, +0.112 pp [-0.371, +0.631]
+topic
+v32: mean 75.4293% ensemble 75.4293% total 2036
+v34: mean 75.4663% ensemble 75.4663% total 2037
+v35: mean 75.7261% ensemble 75.7261% total 2044
+v36: mean 75.6150% ensemble 75.6150% total 2041
+v35 vs v34, 1 splits, +0.260 pp [-0.259, +0.778]
+fixed/lost 24.0 17.0
+v36 vs v35, 1 splits, -0.111 pp [-0.259, +0.000]
+fixed/lost 0.0 3.0
+v36 vs v34, 1 splits, +0.149 pp [-0.370, +0.667]
+fixed/lost 24.0 20.0
+All scores verified.
